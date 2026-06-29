@@ -3,355 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevFlow | GitHub Automation & CI/CD Dashboard</title>
+  <title>AURA | Galería de Arte Abstracto</title>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Lucide Icons (Web component/script style) -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Background Glows -->
-  <div class="glow glow-1"></div>
-  <div class="glow glow-2"></div>
-  <div class="glow glow-3"></div>
-
-  <div id="app" class="dashboard-container">
+  <div id="app" class="gallery-wrapper">
     <!-- Header -->
-    <header class="app-header">
-      <div class="header-left">
-        <div class="logo-container">
-          <i data-lucide="git-branch" class="logo-icon"></i>
-          <h1>DevFlow <span>Automations</span></h1>
-        </div>
-        <p class="subtitle">Panel de Control: Simulación de Kanban y GitHub Actions (Capítulo 4)</p>
+    <header class="gallery-header">
+      <div class="brand">
+        <h1>AURA</h1>
+        <p class="tagline">Galería de Arte Abstracto</p>
       </div>
-      <div class="header-right">
-        <span class="badge status-badge live"><span class="dot"></span> En Producción (GitHub Pages)</span>
-        <button id="btn-theme" class="theme-toggle" aria-label="Cambiar Tema">
-          <i data-lucide="moon"></i>
-        </button>
-      </div>
+      <button id="btn-theme" class="theme-btn">Modo Oscuro</button>
     </header>
 
-    <!-- Main Grid -->
-    <main class="main-grid">
-      
-      <!-- Seccion 1: Kanban Board -->
-      <section class="grid-card kanban-section" id="kanban-panel">
-        <div class="section-header">
-          <div class="title-with-icon">
-            <i data-lucide="kanban" class="text-primary"></i>
-            <h2>Tablero Kanban Automatizado</h2>
-          </div>
-          <span class="section-tagline">Automated Issue Tracking</span>
-        </div>
-
-        <div class="kanban-board">
-          <!-- Columna: Backlog -->
-          <div class="kanban-column" id="col-backlog">
-            <div class="column-header">
-              <h3>Backlog</h3>
-              <span class="count" id="count-backlog">2</span>
-            </div>
-            <div class="column-body" id="body-backlog">
-              <!-- Cards standard -->
-            </div>
-          </div>
-
-          <!-- Columna: To Do -->
-          <div class="kanban-column" id="col-todo">
-            <div class="column-header">
-              <h3>Por Hacer (To Do)</h3>
-              <span class="count" id="count-todo">1</span>
-            </div>
-            <div class="column-body" id="body-todo">
-              <!-- Cards auto-created on Issue Open -->
-            </div>
-          </div>
-
-          <!-- Columna: In Progress -->
-          <div class="kanban-column" id="col-progress">
-            <div class="column-header">
-              <h3>En Progreso</h3>
-              <span class="count" id="count-progress">1</span>
-            </div>
-            <div class="column-body" id="body-progress">
-              <!-- Cards moved by Pull Request creation -->
-            </div>
-          </div>
-
-          <!-- Columna: Done -->
-          <div class="kanban-column" id="col-done">
-            <div class="column-header">
-              <h3>Completado (Done)</h3>
-              <span class="count" id="count-done">0</span>
-            </div>
-            <div class="column-body" id="body-done">
-              <!-- Cards moved by Merge PR -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Controlador de Kanban interactivo para el demo -->
-        <div class="kanban-actions">
-          <h3>Simular Eventos de GitHub</h3>
-          <div class="action-buttons-group">
-            <button id="btn-create-issue" class="btn btn-secondary">
-              <i data-lucide="plus-circle"></i> Nuevo Issue (Crear en To Do)
-            </button>
-            <button id="btn-create-pr" class="btn btn-primary" disabled>
-              <i data-lucide="git-pull-request"></i> Crear PR (Mover a Progreso)
-            </button>
-            <button id="btn-merge-pr" class="btn btn-success" disabled>
-              <i data-lucide="git-merge"></i> Fusionar PR (Mover a Done y Lanzar CI/CD)
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Seccion 2: Pipeline CI/CD -->
-      <section class="grid-card pipeline-section" id="pipeline-panel">
-        <div class="section-header">
-          <div class="title-with-icon">
-            <i data-lucide="play" class="text-success"></i>
-            <h2>Consola e Integración Continua (Actions)</h2>
-          </div>
-          <button id="btn-run-pipeline" class="btn btn-primary btn-sm">
-            <i data-lucide="refresh-cw"></i> Ejecutar Workflow CI/CD
-          </button>
-        </div>
-
-        <div class="pipeline-flow">
-          <!-- Step 1 -->
-          <div class="pipeline-step" id="step-checkout">
-            <div class="step-icon-wrapper">
-              <i data-lucide="download" class="step-icon"></i>
-            </div>
-            <div class="step-info">
-              <h4>1. Checkout Código</h4>
-              <p class="step-desc">Descarga del repo en runner</p>
-            </div>
-            <div class="step-status">
-              <i data-lucide="clock" class="status-icon pending"></i>
-            </div>
-          </div>
-
-          <!-- Line -->
-          <div class="pipeline-line" id="line-1"></div>
-
-          <!-- Step 2 -->
-          <div class="pipeline-step" id="step-lint">
-            <div class="step-icon-wrapper">
-              <i data-lucide="code" class="step-icon"></i>
-            </div>
-            <div class="step-info">
-              <h4>2. Ejecutar Linter (ESLint)</h4>
-              <p class="step-desc">Análisis de calidad de código</p>
-            </div>
-            <div class="step-status">
-              <i data-lucide="clock" class="status-icon pending"></i>
-            </div>
-          </div>
-
-          <!-- Line -->
-          <div class="pipeline-line" id="line-2"></div>
-
-          <!-- Step 3 -->
-          <div class="pipeline-step" id="step-test">
-            <div class="step-icon-wrapper">
-              <i data-lucide="check-square" class="step-icon"></i>
-            </div>
-            <div class="step-info">
-              <h4>3. Pruebas Unitarias</h4>
-              <p class="step-desc">Validación de componentes</p>
-            </div>
-            <div class="step-status">
-              <i data-lucide="clock" class="status-icon pending"></i>
-            </div>
-          </div>
-
-          <!-- Line -->
-          <div class="pipeline-line" id="line-3"></div>
-
-          <!-- Step 4 -->
-          <div class="pipeline-step" id="step-deploy">
-            <div class="step-icon-wrapper">
-              <i data-lucide="cloud-lightning" class="step-icon"></i>
-            </div>
-            <div class="step-info">
-              <h4>4. Despliegue CD</h4>
-              <p class="step-desc">Despliegue a GitHub Pages</p>
-            </div>
-            <div class="step-status">
-              <i data-lucide="clock" class="status-icon pending"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Terminal Output -->
-        <div class="console-terminal">
-          <div class="terminal-header">
-            <div class="dots">
-              <span class="dot-red"></span>
-              <span class="dot-yellow"></span>
-              <span class="dot-green"></span>
-            </div>
-            <span class="terminal-title">github-actions-runner-log.sh</span>
-            <i data-lucide="copy" class="copy-terminal-btn" id="btn-copy-terminal" title="Copiar consola"></i>
-          </div>
-          <div class="terminal-body" id="terminal-content">
-            <div class="terminal-line system">$ Esperando trigger de evento de GitHub (push o merge PR)...</div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Lower Section: Code Configurations -->
-    <section class="grid-card configuration-section" id="config-panel">
-      <div class="section-header">
-        <div class="title-with-icon">
-          <i data-lucide="settings" class="text-warning"></i>
-          <h2>Scripts de GitHub Actions Utilizados</h2>
-        </div>
-        <div class="tab-buttons">
-          <button class="tab-btn active" data-tab="tab-ci">ci.yml (Integración Continua)</button>
-          <button class="tab-btn" data-tab="tab-cd">cd.yml (Despliegue Continuo)</button>
-          <button class="tab-btn" data-tab="tab-kanban">Automatización Kanban</button>
-        </div>
-      </div>
-
-      <div class="tab-content-container">
-        <!-- CI Tab -->
-        <div class="tab-content active" id="tab-ci">
-          <div class="code-wrapper">
-            <div class="code-header">
-              <span>Ruta: <code>.github/workflows/ci.yml</code></span>
-              <button class="btn-copy" data-target="code-ci"><i data-lucide="copy"></i> Copiar</button>
-            </div>
-            <pre><code id="code-ci">name: Integración Continua (CI)
-
-on:
-  push:
-    branches: [ main, develop ]
-  pull_request:
-    branches: [ main, develop ]
-
-jobs:
-  verify:
-    name: Lint & Test
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Descargar Código (Checkout)
-        uses: actions/checkout@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18
-          cache: 'npm'
-
-      - name: Instalar Dependencias
-        run: npm ci
-
-      - name: Ejecutar Linter (ESLint)
-        run: npm run lint
-
-      - name: Ejecutar Pruebas Unitarias
-        run: npm run test</code></pre>
-          </div>
-        </div>
-
-        <!-- CD Tab -->
-        <div class="tab-content" id="tab-cd">
-          <div class="code-wrapper">
-            <div class="code-header">
-              <span>Ruta: <code>.github/workflows/cd.yml</code></span>
-              <button class="btn-copy" data-target="code-cd"><i data-lucide="copy"></i> Copiar</button>
-            </div>
-            <pre><code id="code-cd">name: Despliegue Continuo (CD)
-
-on:
-  push:
-    branches: [ main ] # Solo despliega cuando se une código a main
-
-# Permisos requeridos para desplegar en GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-# Permite una sola ejecución activa a la vez para evitar colisiones
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
-
-jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Descargar Código (Checkout)
-        uses: actions/checkout@v4
-
-      - name: Configurar Entorno de Pages
-        uses: actions/configure-pages@v4
-
-      - name: Subir Artifact de HTML/CSS/JS
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Indicamos la carpeta que contiene el código frontend
-          path: './src'
-
-      - name: Desplegar en GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4</code></pre>
-          </div>
-        </div>
-
-        <!-- Kanban Tab -->
-        <div class="tab-content" id="tab-kanban">
-          <div class="kanban-info-card">
-            <div class="kanban-info-grid">
-              <div class="info-block">
-                <h3><i data-lucide="layers" class="text-primary"></i> 1. Kanban a través de GitHub Projects</h3>
-                <p>GitHub ofrece tableros Kanban incorporados con automatización nativa (GitHub Projects v2). Ya no es necesario crear scripts `.yml` complejos para las transiciones básicas, ya que se configuran mediante flujos visuales (Workflows):</p>
-                <ul>
-                  <li><strong>Cuando un Issue se abre:</strong> Mover automáticamente el ítem a la columna <code>Todo</code>.</li>
-                  <li><strong>Cuando una Pull Request se abre:</strong> Mover la tarjeta asociada a la columna <code>In Progress</code>.</li>
-                  <li><strong>Cuando una Pull Request se fusiona (Merged) o el Issue se cierra:</strong> Mover automáticamente a la columna <code>Done</code>.</li>
-                </ul>
-              </div>
-              <div class="info-block">
-                <h3><i data-lucide="link" class="text-success"></i> 2. Vinculación de Código con Issues</h3>
-                <p>Para cerrar automáticamente un Issue y moverlo a la columna de completado (Done) al fusionar el código, se utilizan <strong>palabras clave</strong> en el mensaje del commit o en la descripción de la Pull Request:</p>
-                <div class="example-keyword">
-                  <code>Closes #15</code> &nbsp;o&nbsp; <code>Fixes #42</code>
-                </div>
-                <p class="note-desc">Al hacer merge de la Pull Request a <code>main</code>, GitHub Actions ejecuta el CD, el Issue se cierra automáticamente y la tarjeta del Kanban se desplaza sola a <strong>Done</strong>.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- Hero Intro -->
+    <section class="intro-section">
+      <h2>Colección "Formas e Ilusiones"</h2>
+      <p>Una exploración visual de la geometría, los degradados cromáticos y las emociones intangibles a través del lienzo digital.</p>
     </section>
 
+    <!-- Art Grid -->
+    <main class="art-grid">
+      <!-- Obra 1 -->
+      <article class="art-card" data-title="Crepúsculo Geométrico" data-artist="Elena Rostova" data-desc="Una composición armónica que evoca la puesta de sol en una gran metrópolis industrial, combinando degradados cálidos con líneas rígidas.">
+        <div class="art-canvas art-1"></div>
+        <div class="art-info">
+          <h3>Crepúsculo Geométrico</h3>
+          <p class="artist">Elena Rostova</p>
+        </div>
+      </article>
+
+      <!-- Obra 2 -->
+      <article class="art-card" data-title="Nostalgia del Vacío" data-artist="Lucas Varela" data-desc="Un estudio sobre el espacio negativo y la tranquilidad visual. Utiliza círculos concéntricos y tonalidades frías para simular calma profunda.">
+        <div class="art-canvas art-2"></div>
+        <div class="art-info">
+          <h3>Nostalgia del Vacío</h3>
+          <p class="artist">Lucas Varela</p>
+        </div>
+      </article>
+
+      <!-- Obra 3 -->
+      <article class="art-card" data-title="Caos Organizado" data-artist="Marc Clotet" data-desc="La tensión y la energía contenidas en el lienzo mediante el uso de diagonales cruzadas y contrastes extremos de alta saturación.">
+        <div class="art-canvas art-3"></div>
+        <div class="art-info">
+          <h3>Caos Organizado</h3>
+          <p class="artist">Marc Clotet</p>
+        </div>
+      </article>
+    </main>
+
+    <!-- Art Detail Modal -->
+    <div id="art-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <div id="modal-canvas" class="modal-canvas"></div>
+        <div class="modal-info">
+          <h3 id="modal-title">Título de la Obra</h3>
+          <p id="modal-artist" class="modal-artist">Artista</p>
+          <p id="modal-desc" class="modal-desc">Descripción detallada de la obra de arte.</p>
+        </div>
+      </div>
+    </div>
+
     <!-- Footer -->
-    <footer class="app-footer">
-      <p>Entregable 03 - Capítulo 4 | Universidad del Norte - Automatización de Procesos de Software &copy; 2026</p>
+    <footer class="gallery-footer">
+      <p>&copy; 2026 AURA Galería Virtual | Despliegue Automatizado con GitHub Actions</p>
     </footer>
   </div>
 
-  <!-- Lucide Init Script -->
-  <script>
-    lucide.createIcons();
-  </script>
   <script src="app.js"></script>
 </body>
 </html>
