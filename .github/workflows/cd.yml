@@ -1,0 +1,39 @@
+name: Despliegue Continuo (CD)
+
+on:
+  push:
+    branches: [ main ] # Solo despliega cuando se une código a main
+
+# Permisos requeridos para desplegar en GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Permite una sola ejecución activa a la vez para evitar colisiones
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar Código (Checkout)
+        uses: actions/checkout@v4
+
+      - name: Configurar Entorno de Pages
+        uses: actions/configure-pages@v4
+
+      - name: Subir Artifact de HTML/CSS/JS
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Indicamos la carpeta que contiene el código frontend
+          path: './src'
+
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

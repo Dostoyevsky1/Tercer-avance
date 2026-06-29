@@ -1,0 +1,21 @@
+{
+  "name": "proyecto-automatizacion-github",
+  "version": "1.0.0",
+  "description": "Proyecto final de automatizacion de tableros Kanban, CI/CD con Github Actions y despliegue en Github Pages.",
+  "main": "src/app.js",
+  "scripts": {
+    "lint": "npx eslint src/app.js",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "github-actions",
+    "kanban",
+    "ci-cd",
+    "github-pages"
+  ],
+  "author": "Estudiante de Ingenieria",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  }
+}
